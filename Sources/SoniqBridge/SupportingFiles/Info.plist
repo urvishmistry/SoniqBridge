@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>com.soniqbridge.SoniqBridge</string>
+    <key>CFBundleName</key>
+    <string>SoniqBridge</string>
+    <key>CFBundleDisplayName</key>
+    <string>SoniqBridge</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <!-- Hide Dock icon — this is a menu bar agent -->
+    <key>LSUIElement</key>
+    <true/>
+    <!-- Local network usage for Sonos discovery -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>SoniqBridge needs local network access to discover your Sonos speakers.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_sonos._tcp</string>
+    </array>
+    <!-- Allow HTTP to Sonos (port 1400 is plain HTTP) -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+    <!-- OAuth2 callback URL scheme -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>com.soniqbridge.oauth</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>soniqbridge</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>
